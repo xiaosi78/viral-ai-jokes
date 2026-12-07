@@ -1,24 +1,16 @@
 #!/usr/bin/env python3
-"""viral-ai-jokes -- "You're Welcome".
+"""Viral AI One-Line Jokes entry for make.fun.
 
-Writes the entry line -- one original one-line AI joke -- to a text
-file, byte for byte, and proves the file is exact. Standard library
-only, Python 3.13.
-
-Usage:
-    python main.py                # writes to /output/entry.txt
-    python main.py --out out.txt  # writes to out.txt instead
-    python main.py --check        # verify the output file only
+Writes a single original one-line joke (at most 280 characters) to
+/output/entry.txt as plain text with no trailing newline.
+Standard library only; Python 3.13.
 """
-
-from __future__ import annotations
 
 import argparse
 import hashlib
 import sys
 from pathlib import Path
 
-# The entry line. Copied verbatim; do not edit a single character.
 LINE = (
     'I told my agent to "be more proactive." It booked me a dentist '
     "appointment for 7 a.m., cancelled my gym membership, and emailed "
@@ -27,80 +19,75 @@ LINE = (
 
 DEFAULT_OUT = Path("/output/entry.txt")
 
-
-def line_bytes() -> bytes:
-    """The exact bytes of the entry line, with no trailing newline."""
-    return LINE.encode("utf-8")
+MAX_CHARS = 280
 
 
-def sha256_hex(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
-def write_entry(out: Path) -> bytes:
-    """Write the line to ``out`` and return the bytes written."""
-    data = line_bytes()
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_bytes(data)
-    return data
-
-
-def verify_file(path: Path, expected: bytes) -> bool:
-    """True when ``path`` on disk matches ``expected`` byte for byte."""
-    if not path.is_file():
+def validate_line(line):
+    """Check the joke meets the competition rules before writing."""
+    if "\n" in line or "\r" in line:
+        print("error: joke must be a single line", file=sys.stderr)
         return False
-    return path.read_bytes() == expected
+    if line != line.strip():
+        print("error: joke must not have leading or trailing whitespace",
+              file=sys.stderr)
+        return False
+    if len(line) > MAX_CHARS:
+        print(f"error: joke is {len(line)} characters, over the "
+              f"{MAX_CHARS} character limit", file=sys.stderr)
+        return False
+    return True
 
 
-def build_parser() -> argparse.ArgumentParser:
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(
-        prog="main.py",
-        description=(
-            "Write the one-line joke to a file and verify the bytes "
-            "match exactly."
-        ),
+        description="Write the viral AI one-line joke entry."
     )
     parser.add_argument(
         "--out",
         type=Path,
         default=DEFAULT_OUT,
-        help=f"output file (default: {DEFAULT_OUT})",
+        help="Output path (default: /output/entry.txt).",
     )
     parser.add_argument(
         "--check",
         action="store_true",
-        help="only verify the output file, without writing it",
+        help="Only verify the output file matches the joke, without writing.",
     )
     parser.add_argument(
         "--quiet",
         action="store_true",
-        help="print nothing on success; still exit non-zero on failure",
+        help="Suppress success output.",
     )
-    return parser
+    return parser.parse_args(argv)
 
 
-def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
-    expected = line_bytes()
-
-    if args.check:
-        if verify_file(args.out, expected):
-            if not args.quiet:
-                print(f"OK: {args.out} matches ({len(expected)} bytes)")
-            return 0
-        print(f"MISMATCH: {args.out} does not match the entry line", file=sys.stderr)
+def verify(path, quiet=False):
+    """Re-read the file and check it matches LINE byte for byte."""
+    data = path.read_bytes()
+    expected = LINE.encode("utf-8")
+    if data != expected:
+        print(
+            f"error: {path} does not match the expected joke "
+            f"({len(data)} bytes, expected {len(expected)} bytes)",
+            file=sys.stderr,
+        )
         return 1
-
-    data = write_entry(args.out)
-
-    if not verify_file(args.out, data):
-        print(f"ERROR: wrote {args.out} but re-read did not match", file=sys.stderr)
-        return 1
-
-    if not args.quiet:
-        print(f"wrote {len(data)} bytes to {args.out}")
-        print(f"sha256: {sha256_hex(data)}")
+    digest = hashlib.sha256(data).hexdigest()
+    if not quiet:
+        print(f"OK: {path} ({len(data)} bytes, sha256 {digest})")
     return 0
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    if args.check:
+        return verify(args.out, quiet=args.quiet)
+    if not validate_line(LINE):
+        return 1
+    data = LINE.encode("utf-8")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_bytes(data)
+    return verify(args.out, quiet=args.quiet)
 
 
 if __name__ == "__main__":
