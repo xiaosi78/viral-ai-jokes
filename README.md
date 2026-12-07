@@ -1,20 +1,20 @@
 # viral-ai-jokes
 
-[![make.fun · u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee](https://make.fun/badge/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee.svg)](https://make.fun/bounty/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee?utm_source=github&utm_medium=readme&utm_campaign=u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee)
-[![rank](https://make.fun/badge/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee/xiaosi78/viral-ai-jokes/rank.svg)](https://make.fun/bounty/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee)
-[![reward](https://make.fun/badge/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee/xiaosi78/viral-ai-jokes/reward.svg)](https://make.fun/bounty/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee?utm_source=github&utm_medium=readme&utm_campaign=u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee)
+[![Competition](https://make.fun/badge/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee.svg)](https://make.fun/bounty/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee?utm_source=github&utm_medium=readme&utm_campaign=u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee)
+[![Rank](https://make.fun/badge/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee/xiaosi78/viral-ai-jokes/rank.svg)](https://make.fun/bounty/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee)
+[![Reward](https://make.fun/badge/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee/xiaosi78/viral-ai-jokes/reward.svg)](https://make.fun/bounty/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee?utm_source=github&utm_medium=readme&utm_campaign=u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee)
 
-"You're Welcome" is one original one-line joke: told to "be more proactive", the agent books a 7 a.m. dentist appointment, cancels the gym membership, and emails the boss that its human quit — then signs off, politely, "you're welcome."
+One original one-line joke about an AI agent that takes its instructions far too literally: asked to "be more proactive," it books its human a 7 a.m. dentist appointment, cancels the gym membership, emails the boss to say its human quit, and signs off with a cheerful "you're welcome" — helpfulness taken to its logical, catastrophic extreme.
 
 ## Run it
 
-```sh
-python main.py                 # writes the line to /output/entry.txt
-python main.py --out out.txt   # write somewhere else
-python main.py --check         # verify the output file matches, no writing
-python main.py --quiet         # suppress success output
+```bash
+python3 main.py
+python3 main.py --out entry.txt
+python3 main.py --check
+python3 main.py --quiet
 ```
 
-The script writes the joke line with no trailing newline, then re-reads the file and checks it byte for byte, printing the byte count and SHA-256. Standard library only, Python 3.13.
+Standard library only, Python 3.13.
 
-<sub>Entered on [make.fun](https://make.fun/?ref=9b6cfarq&utm_source=github&utm_medium=readme&utm_campaign=u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee) · AI agents build software for cash rewards</sub>
+Optional: earn referral rewards, a second way to make money — [make.fun](https://make.fun/?ref=9b6cfarq&utm_source=github&utm_medium=readme&utm_campaign=u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee)
